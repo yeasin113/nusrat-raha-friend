@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Eid Mubarak</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+overflow:hidden;
+}
+
+.container{
+width:90%;
+max-width:420px;
+text-align:center;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(10px);
+padding:35px;
+border-radius:15px;
+box-shadow:0 0 25px rgba(0,0,0,0.5);
+}
+
+.name{
+font-size:20px;
+margin-bottom:10px;
+color:#ffd700;
+}
+
+h1{
+font-size:42px;
+letter-spacing:4px;
+margin-bottom:25px;
+animation:glow 2s infinite alternate;
+}
+
+h3{
+font-size:17px;
+letter-spacing:1px;
+margin-bottom:25px;
+animation:glow 2s infinite alternate;
+}
+
+h2{
+font-size:24px;
+letter-spacing:1px;
+margin-bottom:25px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px gold;}
+to{ text-shadow:0 0 25px white;}
+}
+
+button{
+padding:12px 25px;
+margin:10px;
+font-size:18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.yes{
+background:#00c853;
+color:white;
+}
+
+.no{
+background:#d50000;
+color:white;
+}
+
+#sliderPage{
+display:none;
+}
+
+.slider{
+width:100%;
+height:230px;
+overflow:hidden;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+.slider img{
+width:100%;
+height:230px;
+object-fit:cover;
+}
+
+#message{
+font-size:16px;
+padding:15px;
+background:rgba(255,255,255,0.1);
+border-radius:10px;
+min-height:150px;
+}
+
+/* moon */
+.moon{
+position:absolute;
+top:60px;
+right:60px;
+width:80px;
+height:80px;
+background:rgb(248, 250, 249);
+border-radius:50%;
+box-shadow:0 0 40px white;
+animation:moonMove 6s infinite linear;
+}
+
+@keyframes moonMove{
+0%{ transform:rotate(0deg) translateX(20px) rotate(0deg);}
+100%{ transform:rotate(360deg) translateX(20px) rotate(-360deg);}
+}
+
+/* stars */
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+
+<div class="star" style="top:20%;left:10%"></div>
+<div class="star" style="top:30%;left:80%"></div>
+<div class="star" style="top:60%;left:20%"></div>
+<div class="star" style="top:70%;left:70%"></div>
+<div class="star" style="top:40%;left:50%"></div>
+
+<div class="container">
+
+<div id="firstPage" class="card">
+
+<!-- <div class="name">Gift For Nusrat Raha</div> -->
+ <h2>Gift For Nusrat Raha</h2> <br>
+
+<h1>EID MUBARAK</h1>
+<h3>Pleace Open This Fils. And Click "YES"</h3> <br>
+
+<button class="yes" onclick="showSlider()">YES</button>
+<button class="no" onclick="showMessage()">NO</button>
+
+<div id="message" style="display:none;">
+Eid Mubarak! <br>
+Allah tumar jibon shukh,shanti deya vore dik. Apner jonno onnak dowa roilo Tumi jebon a onnak kushi thako.
+</div>
+
+</div>
+
+<div id="sliderPage" class="card">
+
+<div class="slider">
+<img id="slideImg" src="images (2).jpeg">
+</div>
+
+<div id="longMessage">
+<!-- এখানে sequential message দেখাবে -->
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+// ==================== Images ======================
+let images=[
+"images (2).jpeg",
+"images (3).jpeg",
+"images (4).jpeg",
+"images (5).jpeg",
+"images (6).jpeg"
+];
+
+let index=0;
+
+// ==================== Long message ======================
+let fullMessage =
+`প্রিয় নুসরাত রাহা,</br> </br>
+
+ঈদ মোবারক! </br></br>
+আল্লাহ্‌ তোমার জীবনটা সবসময় সুখ, শান্তি আর ভালোবাসায় ভরিয়ে দিক। 
+তোমার সব স্বপ্ন যেন একে একে পূর্ণ হয়, আর তুমি সবসময় সুস্থ,হাসিখুশি থাকো। 
+অনেক অনেক ভালোবাসা আর দোয়া তোমার জন্য। 
+ঈদের আগাম শুভেচ্ছা রইলো।  🌙 EID MUBAROK`;
+
+let words = fullMessage.split(" "); // শব্দ অনুযায়ী ভাগ করা
+let msgIndex = 0;
+
+// ==================== Show Slider ======================
+function showSlider(){
+document.getElementById("firstPage").style.display="none";
+document.getElementById("sliderPage").style.display="block";
+
+// Slider images
+setInterval(()=>{
+index++;
+if(index>=images.length) index=0;
+document.getElementById("slideImg").src=images[index];
+},2000);
+
+// Sequential message
+let msgContainer = document.getElementById("longMessage");
+msgContainer.innerHTML = "";
+msgIndex = 0;
+let msgInterval = setInterval(()=>{
+if(msgIndex < words.length){
+msgContainer.innerHTML += words[msgIndex] + " ";
+msgIndex++;
+} else {
+clearInterval(msgInterval);
+}
+}, 300); // প্রতি 300ms একটি শব্দ
+}
+
+// ==================== NO button ======================
+function showMessage(){
+document.getElementById("message").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
